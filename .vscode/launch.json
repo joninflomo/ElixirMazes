@@ -7,24 +7,6 @@
         {
             "type": "mix_task",
             "request": "launch",
-            "name": "mix run binary_tree_path",
-            "task": "run",
-            "taskArgs": ["-e", "Maze.binary_tree_maze_path()"],
-            "startApps": true,
-            "projectDir": "${workspaceRoot}"
-        },
-        {
-            "type": "mix_task",
-            "request": "launch",
-            "name": "mix run binary_tree_dist",
-            "task": "run",
-            "taskArgs": ["-e", "Maze.binary_tree_maze_dist()"],
-            "startApps": true,
-            "projectDir": "${workspaceRoot}"
-        },
-        {
-            "type": "mix_task",
-            "request": "launch",
             "name": "mix run binary_tree",
             "task": "run",
             "taskArgs": ["-e", "Maze.binary_tree_maze()"],
@@ -34,9 +16,27 @@
         {
             "type": "mix_task",
             "request": "launch",
+            "name": "mix run binary_tree_path",
+            "task": "run",
+            "taskArgs": ["-e", "Maze.binary_tree_maze_path()"],
+            "startApps": true,
+            "projectDir": "${workspaceRoot}"
+        },
+        {
+            "type": "mix_task",
+            "request": "launch",
             "name": "mix run sidewinder",
             "task": "run",
             "taskArgs": ["-e", "Maze.sidewinder_maze()"],
+            "startApps": true,
+            "projectDir": "${workspaceRoot}"
+        },
+        {
+            "type": "mix_task",
+            "request": "launch",
+            "name": "mix run sidewinder_path",
+            "task": "run",
+            "taskArgs": ["-e", "Maze.sidewinder_maze_path()"],
             "startApps": true,
             "projectDir": "${workspaceRoot}"
         },

@@ -38,6 +38,16 @@ defmodule Distances do
     }
   end
 
+  @doc """
+  Finds the shortest path from the root cell to a goal cell in the maze.
+
+  ## Parameters
+    - distances: The `Distances` struct containing the calculated distances within the maze.
+    - goal_cell_coord: The coordinates of the goal cell.
+
+  Returns a `Distances` struct representing the path from the root cell to the
+  goal cell.
+  """
   def find_path(%__MODULE__{} = distances, %Coordinate{} = goal_cell_coord) do
     # Initialize a breadcrumbs matrix to be empty, which will be used to store
     # the path from the goal cell back to the root cell
