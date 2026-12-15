@@ -31,6 +31,11 @@ defmodule Maze do
     output_maze_with_dist(maze)
   end
 
+  def binary_tree_maze_path() do
+    maze = BinaryTreeMaze.generate(5, 5)
+    output_maze_with_path(maze)
+  end
+
   @doc """
     Generate a 5x5 maze using the Sidewinder algorithm.
 
@@ -80,6 +85,19 @@ defmodule Maze do
     str =
       Renderer.to_ascii(maze, fn cell ->
         Integer.to_string(Distances.get_cell_distance(dist, cell.coord), 36)
+      end)
+
+    IO.puts(str)
+  end
+
+  defp output_maze_with_path(maze) do
+    dist = Distances.calculate(maze, Coordinate.new(1, 1))
+    path = Distances.find_path(dist, Coordinate.new(5, 5))
+
+    str =
+      Renderer.to_ascii(maze, fn cell ->
+        d = Distances.get_cell_distance(path, cell.coord)
+        if d == nil, do: " ", else: Integer.to_string(d, 36)
       end)
 
     IO.puts(str)
